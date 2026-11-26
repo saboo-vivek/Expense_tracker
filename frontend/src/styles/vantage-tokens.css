@@ -1,0 +1,292 @@
+/* Vantage — Cybernetic Obsidian Design System Tokens */
+:root {
+  /* Canvas & Surface Layers */
+  --vo-bg-canvas: #06080d;
+  --vo-bg-sidebar: #090d14;
+  --vo-bg-surface: #0d121b;
+  --vo-bg-surface-elevated: #131924;
+  --vo-bg-surface-hover: #17202f;
+  --vo-bg-surface-active: #1d283b;
+  --vo-bg-card: rgba(13, 18, 27, 0.85);
+  --vo-bg-glass: rgba(10, 14, 22, 0.7);
+
+  /* Hairlines & Borders */
+  --vo-border-subtle: #16202e;
+  --vo-border-medium: #1f2d40;
+  --vo-border-glow: rgba(0, 229, 255, 0.25);
+  --vo-border-emerald-glow: rgba(16, 185, 129, 0.25);
+
+  /* Luminescent Signal Accents */
+  --vo-cyan: #00e5ff;
+  --vo-cyan-dim: #06b6d4;
+  --vo-cyan-glow: 0 0 20px rgba(0, 229, 255, 0.25);
+  --vo-cyan-badge: rgba(0, 229, 255, 0.12);
+
+  --vo-emerald: #10b981;
+  --vo-emerald-bright: #00ffaa;
+  --vo-emerald-glow: 0 0 20px rgba(16, 185, 129, 0.25);
+  --vo-emerald-badge: rgba(16, 185, 129, 0.12);
+
+  --vo-amber: #f59e0b;
+  --vo-amber-bright: #fbbf24;
+  --vo-amber-glow: 0 0 16px rgba(245, 158, 11, 0.25);
+  --vo-amber-badge: rgba(245, 158, 11, 0.12);
+
+  --vo-rose: #f43f5e;
+  --vo-rose-bright: #ff3366;
+  --vo-rose-glow: 0 0 16px rgba(244, 63, 94, 0.25);
+  --vo-rose-badge: rgba(244, 63, 94, 0.12);
+
+  --vo-violet: #8b5cf6;
+  --vo-violet-badge: rgba(139, 92, 246, 0.15);
+
+  /* Text & Inks */
+  --vo-text-primary: #f0f6fc;
+  --vo-text-secondary: #94a3b8;
+  --vo-text-muted: #64748b;
+  --vo-text-dim: #475569;
+  --vo-text-code: #38bdf8;
+
+  /* Typography */
+  --vo-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --vo-font-mono: 'JetBrains Mono', 'SF Mono', Consolas, 'Fira Code', monospace;
+
+  /* Radii */
+  --vo-radius-sm: 6px;
+  --vo-radius-md: 10px;
+  --vo-radius-lg: 14px;
+  --vo-radius-xl: 20px;
+  --vo-radius-full: 9999px;
+
+  /* Shadows */
+  --vo-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --vo-shadow-elevated: 0 12px 36px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --vo-shadow-glow-cyan: 0 0 25px rgba(0, 229, 255, 0.15);
+  --vo-shadow-glow-emerald: 0 0 25px rgba(16, 185, 129, 0.15);
+}
+
+/* Global resets for Vantage Cybernetic Obsidian */
+body {
+  background-color: var(--vo-bg-canvas) !important;
+  color: var(--vo-text-primary) !important;
+  font-family: var(--vo-font-sans);
+  overflow-x: clip;
+}
+
+/* Tabular numbers for financial metrics */
+.vo-tabular {
+  font-family: var(--vo-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Cybernetic Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--vo-bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--vo-border-medium);
+  border-radius: var(--vo-radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vo-cyan-dim);
+}
+
+/* Cybernetic Card Primitive */
+.vo-card {
+  background: var(--vo-bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--vo-border-subtle);
+  border-radius: var(--vo-radius-lg);
+  box-shadow: var(--vo-shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.vo-card:hover {
+  border-color: var(--vo-border-medium);
+}
+
+.vo-card-glow-cyan:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+  box-shadow: var(--vo-shadow-glow-cyan);
+}
+
+.vo-card-glow-emerald:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: var(--vo-shadow-glow-emerald);
+}
+
+/* Cybernetic Badges */
+.vo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: var(--vo-radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.vo-badge-cyan {
+  background: var(--vo-cyan-badge);
+  color: var(--vo-cyan);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+}
+
+.vo-badge-emerald {
+  background: var(--vo-emerald-badge);
+  color: var(--vo-emerald-bright);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.vo-badge-amber {
+  background: var(--vo-amber-badge);
+  color: var(--vo-amber-bright);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.vo-badge-rose {
+  background: var(--vo-rose-badge);
+  color: var(--vo-rose-bright);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+}
+
+.vo-badge-violet {
+  background: var(--vo-violet-badge);
+  color: #c4b5fd;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* Cybernetic Buttons */
+.vo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--vo-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.vo-btn-primary {
+  background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(0, 198, 255, 0.3);
+}
+.vo-btn-primary:hover {
+  box-shadow: 0 0 25px rgba(0, 198, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.vo-btn-emerald {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+}
+.vo-btn-emerald:hover {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
+  transform: translateY(-1px);
+}
+
+.vo-btn-secondary {
+  background: var(--vo-bg-surface-elevated);
+  border-color: var(--vo-border-medium);
+  color: var(--vo-text-primary);
+}
+.vo-btn-secondary:hover {
+  background: var(--vo-bg-surface-hover);
+  border-color: var(--vo-cyan-dim);
+}
+
+.vo-btn-ghost {
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  cursor: pointer;
+  color: var(--vo-text-secondary);
+}
+.vo-btn-ghost:hover {
+  background: var(--vo-bg-surface-hover);
+  color: var(--vo-text-primary);
+}
+
+.vo-icon-action {
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, color 0.15s ease, filter 0.15s ease;
+}
+.vo-icon-action:hover {
+  background: transparent;
+  transform: scale(1.18);
+  filter: brightness(1.3) drop-shadow(0 0 6px currentColor);
+}
+.vo-icon-action-view:hover {
+  color: #38bdf8 !important;
+  filter: drop-shadow(0 0 8px rgba(0, 198, 255, 0.75));
+}
+.vo-icon-action-edit:hover {
+  color: #ffffff !important;
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.55));
+}
+.vo-icon-action-delete:hover {
+  color: #fb7185 !important;
+  filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.75));
+}
+.vo-icon-action:focus-visible {
+  outline: 1px solid var(--vo-cyan-dim);
+  border-radius: var(--vo-radius-sm);
+}
+
+.vo-btn-danger {
+  background: rgba(244, 63, 94, 0.15);
+  border-color: rgba(244, 63, 94, 0.3);
+  color: var(--vo-rose-bright);
+}
+.vo-btn-danger:hover {
+  background: rgba(244, 63, 94, 0.25);
+  border-color: var(--vo-rose);
+}
+
+/* Inputs */
+.vo-input {
+  background: var(--vo-bg-surface);
+  border: 1px solid var(--vo-border-medium);
+  border-radius: var(--vo-radius-md);
+  color: var(--vo-text-primary);
+  padding: 10px 14px;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.vo-input:focus {
+  border-color: var(--vo-cyan);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+}
+
+.vo-input::placeholder {
+  color: var(--vo-text-muted);
+}

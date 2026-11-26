@@ -1,0 +1,14 @@
+@import "./styles/vantage-tokens.css";
+
+body {
+  margin: 0;
+  background-color: var(--vo-bg-canvas);
+  color: var(--vo-text-primary);
+  font-family: var(--vo-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: var(--vo-font-mono);
+}

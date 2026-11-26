@@ -1,0 +1,337 @@
+/* Vantage Cybernetic Obsidian - Non-Scrollable Wide Login */
+.vantage-login-viewport {
+   height: 100vh;
+   max-height: 100vh;
+   width: 100vw;
+   background-color: var(--vo-bg-canvas, #06080d);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   position: relative;
+   overflow: hidden;
+   box-sizing: border-box;
+   padding: 16px;
+}
+
+.vantage-login-glow-orb {
+   position: absolute;
+   top: 30%;
+   left: 50%;
+   transform: translate(-50%, -50%);
+   width: 650px;
+   height: 650px;
+   background: radial-gradient(circle, rgba(0, 229, 255, 0.08) 0%, rgba(16, 185, 129, 0.03) 45%, transparent 70%);
+   pointer-events: none;
+   z-index: 0;
+}
+
+.vantage-login-container {
+   position: relative;
+   z-index: 1;
+   width: 100%;
+   max-width: 520px; /* Comfortable, broad desktop width */
+   background: rgba(12, 16, 23, 0.88);
+   backdrop-filter: blur(24px);
+   -webkit-backdrop-filter: blur(24px);
+   border: 1px solid rgba(0, 229, 255, 0.2);
+   border-radius: var(--vo-radius-lg, 16px);
+   padding: 32px 36px;
+   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 229, 255, 0.08);
+   box-sizing: border-box;
+}
+
+.vantage-login-header {
+   text-align: center;
+   margin-bottom: 20px;
+}
+
+.vantage-login-brand-badge {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   background: rgba(0, 229, 255, 0.08);
+   border: 1px solid rgba(0, 229, 255, 0.25);
+   padding: 4px 12px;
+   border-radius: 20px;
+   color: var(--vo-accent-primary, #00e5ff);
+   font-size: 0.78rem;
+   font-weight: 700;
+   letter-spacing: 0.12em;
+   text-transform: uppercase;
+   margin-bottom: 10px;
+}
+
+.vantage-brand-icon {
+   color: var(--vo-accent-primary, #00e5ff);
+   font-size: 0.9rem;
+}
+
+.vantage-login-title {
+   color: #ffffff;
+   font-size: 1.6rem;
+   font-weight: 800;
+   letter-spacing: -0.02em;
+   margin: 0 0 4px 0;
+}
+
+.vantage-login-subtitle {
+   color: var(--vo-text-secondary, #8b949e);
+   font-size: 0.88rem;
+   margin: 0;
+}
+
+/* Error Banner */
+.vantage-login-error-banner {
+   background: rgba(255, 51, 102, 0.12);
+   border: 1px solid rgba(255, 51, 102, 0.4);
+   color: #ff6b8b;
+   padding: 10px 14px;
+   border-radius: 8px;
+   font-size: 0.84rem;
+   margin-bottom: 16px;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+}
+
+/* Quick Guest Section - Exactly 2 options */
+.vantage-quick-guests-section {
+   background: rgba(255, 255, 255, 0.02);
+   border: 1px solid rgba(255, 255, 255, 0.06);
+   border-radius: 10px;
+   padding: 12px 14px;
+   margin-bottom: 18px;
+}
+
+.vantage-quick-label {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   font-size: 0.78rem;
+   color: var(--vo-text-secondary, #8b949e);
+   text-transform: uppercase;
+   letter-spacing: 0.06em;
+   font-weight: 600;
+   margin-bottom: 8px;
+}
+
+.vantage-bolt-icon {
+   color: #ffd700;
+}
+
+.vantage-quick-buttons-row {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 10px;
+}
+
+.vantage-guest-btn {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   background: rgba(0, 229, 255, 0.06);
+   border: 1px solid rgba(0, 229, 255, 0.25);
+   border-radius: 8px;
+   padding: 9px 12px;
+   color: #e6edf3;
+   font-size: 0.88rem;
+   font-weight: 600;
+   cursor: pointer;
+   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vantage-guest-btn:hover:not(:disabled) {
+   background: rgba(0, 229, 255, 0.16);
+   border-color: var(--vo-accent-primary, #00e5ff);
+   color: #ffffff;
+   box-shadow: 0 0 16px rgba(0, 229, 255, 0.3);
+   transform: translateY(-1px);
+}
+
+.vantage-guest-tag {
+   font-size: 0.72rem;
+   background: rgba(0, 229, 255, 0.15);
+   color: var(--vo-accent-primary, #00e5ff);
+   padding: 2px 6px;
+   border-radius: 4px;
+   font-weight: 700;
+}
+
+/* Input Fields */
+.vantage-login-form {
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+}
+
+.vantage-input-group {
+   position: relative;
+   display: flex;
+   align-items: center;
+}
+
+.vantage-input-icon {
+   position: absolute;
+   left: 14px;
+   top: 50%;
+   transform: translateY(-50%);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   width: 16px;
+   height: 16px;
+   z-index: 2;
+   color: #8b949e;
+   font-size: 14px;
+   pointer-events: none;
+   transition: color 0.2s ease;
+}
+
+.vantage-input-field {
+   width: 100%;
+   margin: 0 !important;
+   padding: 12px 14px 12px 42px !important;
+   background: rgba(6, 8, 13, 0.85) !important;
+   border: 1px solid rgba(255, 255, 255, 0.12) !important;
+   border-radius: 8px !important;
+   color: #f0f6fc !important;
+   font-size: 0.92rem;
+   line-height: 1.;
+   outline: none;
+   box-sizing: border-box;
+   transition: all 0.2s ease;
+}
+
+.vantage-input-field:-webkit-autofill,
+.vantage-input-field:-webkit-autofill:hover,
+.vantage-input-field:-webkit-autofill:focus {
+   -webkit-text-fill-color: #f0f6fc !important;
+   -webkit-box-shadow: 0 0 0px 1000px #080b12 inset !important;
+   transition: background-color 5000s ease-in-out 0s;
+}
+
+.vantage-input-field:focus {
+   border-color: var(--vo-accent-primary, #00e5ff) !important;
+   box-shadow: 0 0 14px rgba(0, 229, 255, 0.22) !important;
+}
+
+.vantage-input-field:focus + .vantage-input-icon,
+.vantage-input-group:focus-within .vantage-input-icon {
+   color: var(--vo-accent-primary, #00e5ff);
+}
+
+.vantage-form-meta-row {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   font-size: 0.82rem;
+   margin-top: -2px;
+}
+
+.vantage-link-subtle {
+   color: var(--vo-text-secondary, #8b949e);
+   text-decoration: none;
+   transition: color 0.2s ease;
+}
+
+.vantage-link-subtle:hover {
+   color: var(--vo-accent-primary, #00e5ff);
+}
+
+.vantage-admin-pill {
+   background: transparent;
+   border: 1px dashed rgba(255, 255, 255, 0.15);
+   color: #8b949e;
+   font-size: 0.78rem;
+   padding: 3px 8px;
+   border-radius: 6px;
+   cursor: pointer;
+   transition: all 0.2s ease;
+}
+
+.vantage-admin-pill:hover {
+   border-color: var(--vo-accent-growth, #10b981);
+   color: var(--vo-accent-growth, #10b981);
+   background: rgba(16, 185, 129, 0.08);
+}
+
+/* Primary Submit Button */
+.vantage-primary-login-btn {
+   width: 100%;
+   padding: 12px;
+   background: linear-gradient(135deg, #00e5ff 0%, #0077ff 100%);
+   border: none;
+   border-radius: 8px;
+   color: #06080d;
+   font-size: 0.95rem;
+   font-weight: 700;
+   letter-spacing: 0.02em;
+   cursor: pointer;
+   transition: all 0.2s ease;
+   box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+   margin-top: 4px;
+}
+
+.vantage-primary-login-btn:hover {
+   box-shadow: 0 0 28px rgba(0, 229, 255, 0.55);
+   transform: translateY(-1px);
+}
+
+.vantage-signup-divider {
+   position: relative;
+   text-align: center;
+   margin: 4px 0;
+}
+
+.vantage-signup-divider::before {
+   content: "";
+   position: absolute;
+   top: 50%;
+   left: 0;
+   right: 0;
+   height: 1px;
+   background: rgba(255, 255, 255, 0.08);
+}
+
+.vantage-signup-divider span {
+   position: relative;
+   background: #0c1017;
+   padding: 0 10px;
+   color: #6e7681;
+   font-size: 0.78rem;
+   text-transform: uppercase;
+}
+
+.vantage-secondary-signup-btn {
+   width: 100%;
+   padding: 10px;
+   background: rgba(255, 255, 255, 0.03);
+   border: 1px solid rgba(255, 255, 255, 0.1);
+   border-radius: 8px;
+   color: var(--vo-text-secondary, #8b949e);
+   font-size: 0.88rem;
+   font-weight: 600;
+   cursor: pointer;
+   transition: all 0.2s ease;
+}
+
+.vantage-secondary-signup-btn:hover {
+   background: rgba(255, 255, 255, 0.07);
+   border-color: rgba(255, 255, 255, 0.2);
+   color: #ffffff;
+}
+
+.vantage-login-loading {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   padding: 30px 0;
+   gap: 12px;
+}
+
+.vantage-loading-text {
+   color: var(--vo-text-secondary, #8b949e);
+   font-size: 0.88rem;
+}

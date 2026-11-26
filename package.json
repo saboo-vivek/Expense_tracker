@@ -1,0 +1,14 @@
+{
+  "name": "vantage-platform",
+  "version": "2.0.0",
+  "description": "Vantage — Cybernetic Obsidian Financial Intelligence Platform",
+  "scripts": {
+    "start:backend": "npm start --prefix backend",
+    "start:frontend": "npm start --prefix frontend",
+    "build:frontend": "npm run build --prefix frontend",
+    "test:backend": "node backend/app.js"
+  },
+  "keywords": ["finance", "vantage", "cybernetic", "tracker"],
+  "author": "Vantage Core Team",
+  "license": "ISC"
+}
