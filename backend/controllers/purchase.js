@@ -9,7 +9,7 @@ const CASHFREE_SECRET_KEY = process.env.CASHFREE_SECRET_KEY;
 const CASHFREE_ENV = (process.env.CASHFREE_ENV || "TEST").toUpperCase();
 const FRONTEND_BASE_URL = process.env.FRONTEND_BASE_URL || "http://localhost:3000";
 const BACKEND_BASE_URL = process.env.BACKEND_BASE_URL || "http://localhost:5000";
-const PRO_PLAN_AMOUNT = 1000;
+const PRO_PLAN_AMOUNT = 199;
 
 const addOneMonth = (fromDate = new Date()) => {
    const expiry = new Date(fromDate.getTime());

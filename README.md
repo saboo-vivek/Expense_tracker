@@ -2,6 +2,10 @@
 
 EasyKhata is a full-stack MERN expense tracking, budgeting, recurring-bill, and financial analytics platform featuring a dark **Cybernetic Obsidian** UI, instant demo guest provisioning, **Cashfree** Pro membership checkout with webhook verification, and interactive SVG analytics.
 
+**Live Demo:**
+- https://expense-tracker-viveks-projects-56992233.vercel.app/login
+- https://expense-tracker-topaz-nine-11.vercel.app/login
+
 ---
 
 ## Key Features
