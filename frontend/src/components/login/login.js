@@ -7,6 +7,7 @@ import { loginSuccess, loginFailure, loadingApi } from "../reduxComp/actions";
 import { useExpenseContext } from "../reduxComp/ExpenseContext";
 import Spinner from "../spinner/Spinner";
 import EasyKhataLogo from "../common/EasyKhataLogo";
+import GitHubMascot from "../common/GitHubMascot";
 import { FaBolt, FaKey, FaEnvelope } from "react-icons/fa";
 
 export default function Login() {
@@ -75,6 +76,7 @@ export default function Login() {
    return (
       <div className="vantage-login-viewport">
          <div className="vantage-login-glow-orb" />
+         <GitHubMascot />
 
          <div className="vantage-login-container">
             {/* Header / Brand */}

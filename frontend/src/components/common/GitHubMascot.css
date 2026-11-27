@@ -1,0 +1,237 @@
+/* Floating Animated GitHub Octocat Mascot */
+.vantage-mascot-anchor {
+   position: fixed;
+   top: 20px;
+   right: 24px;
+   z-index: 20;
+}
+
+.vantage-mascot-link {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   text-decoration: none;
+   cursor: pointer;
+   outline: none;
+   -webkit-tap-highlight-color: transparent;
+}
+
+.vantage-mascot-avatar {
+   width: 72px;
+   height: 72px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border-radius: 50%;
+   background: rgba(12, 16, 23, 0.85);
+   border: 1px solid rgba(0, 229, 255, 0.3);
+   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 14px rgba(0, 229, 255, 0.14);
+   animation: vantage-mascot-float 3.4s ease-in-out infinite;
+   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+}
+
+.vantage-octocat-svg {
+   width: 60px;
+   height: 60px;
+   overflow: visible;
+}
+
+.vantage-octocat-tail {
+   transform-origin: 68px 72px;
+   animation: vantage-tail-wag 2.6s ease-in-out infinite;
+}
+
+.vantage-octocat-arm {
+   transform-origin: 31px 63px;
+   animation: vantage-arm-wave 3.4s ease-in-out infinite;
+}
+
+.vantage-octocat-eyes {
+   transform-origin: 48px 42px;
+   animation: vantage-eye-blink 4.8s ease-in-out infinite;
+}
+
+/* Speech bubble / tooltip */
+.vantage-mascot-bubble {
+   position: relative;
+   background: rgba(15, 21, 32, 0.94);
+   color: #e6edf3;
+   border: 1px solid rgba(0, 229, 255, 0.38);
+   border-radius: 12px;
+   padding: 7px 12px;
+   font-size: 0.78rem;
+   font-weight: 600;
+   letter-spacing: 0.01em;
+   white-space: nowrap;
+   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 12px rgba(0, 229, 255, 0.12);
+   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vantage-mascot-bubble::after {
+   content: "";
+   position: absolute;
+   top: 50%;
+   right: -6px;
+   width: 10px;
+   height: 10px;
+   background: rgba(15, 21, 32, 0.94);
+   border-top: 1px solid rgba(0, 229, 255, 0.38);
+   border-right: 1px solid rgba(0, 229, 255, 0.38);
+   transform: translateY(-50%) rotate(45deg);
+}
+
+.vantage-mascot-bubble-hover {
+   display: none;
+}
+
+/* Hover & Keyboard Focus */
+.vantage-mascot-link:hover .vantage-mascot-avatar,
+.vantage-mascot-link:focus-visible .vantage-mascot-avatar {
+   transform: scale(1.1) translateY(-2px);
+   border-color: #00e5ff;
+   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 229, 255, 0.45);
+}
+
+.vantage-mascot-link:focus-visible .vantage-mascot-avatar {
+   outline: 2px solid #00e5ff;
+   outline-offset: 3px;
+}
+
+.vantage-mascot-link:hover .vantage-mascot-bubble,
+.vantage-mascot-link:focus-visible .vantage-mascot-bubble {
+   border-color: #00e5ff;
+   color: #ffffff;
+   transform: translateX(-3px);
+   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(0, 229, 255, 0.28);
+}
+
+.vantage-mascot-link:hover .vantage-mascot-bubble-idle,
+.vantage-mascot-link:focus-visible .vantage-mascot-bubble-idle {
+   display: none;
+}
+
+.vantage-mascot-link:hover .vantage-mascot-bubble-hover,
+.vantage-mascot-link:focus-visible .vantage-mascot-bubble-hover {
+   display: inline;
+}
+
+/* Click / Active Animation */
+.vantage-mascot-link:active .vantage-mascot-avatar,
+.vantage-mascot-link.is-clicked .vantage-mascot-avatar {
+   transform: scale(0.92);
+   box-shadow: 0 4px 14px rgba(0, 229, 255, 0.55);
+}
+
+@keyframes vantage-mascot-float {
+   0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+   }
+   50% {
+      transform: translateY(-6px) rotate(2deg);
+   }
+}
+
+@keyframes vantage-tail-wag {
+   0%, 100% {
+      transform: rotate(0deg);
+   }
+   50% {
+      transform: rotate(10deg);
+   }
+}
+
+@keyframes vantage-arm-wave {
+   0%, 100% {
+      transform: rotate(0deg);
+   }
+   25% {
+      transform: rotate(-12deg);
+   }
+   50% {
+      transform: rotate(4deg);
+   }
+}
+
+@keyframes vantage-eye-blink {
+   0%, 92%, 100% {
+      transform: scaleY(1);
+   }
+   96% {
+      transform: scaleY(0.1);
+   }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+   .vantage-mascot-anchor {
+      top: 14px;
+      right: 14px;
+   }
+
+   .vantage-mascot-avatar {
+      width: 56px;
+      height: 56px;
+   }
+
+   .vantage-octocat-svg {
+      width: 46px;
+      height: 46px;
+   }
+
+   .vantage-mascot-bubble {
+      font-size: 0.72rem;
+      padding: 5px 9px;
+   }
+}
+
+@media (max-width: 480px) {
+   .vantage-mascot-anchor {
+      top: 10px;
+      right: 12px;
+   }
+
+   .vantage-mascot-avatar {
+      width: 48px;
+      height: 48px;
+   }
+
+   .vantage-octocat-svg {
+      width: 40px;
+      height: 40px;
+   }
+
+   .vantage-mascot-bubble {
+      display: none;
+   }
+
+   .vantage-mascot-link:hover .vantage-mascot-bubble,
+   .vantage-mascot-link:focus-visible .vantage-mascot-bubble {
+      display: block;
+      position: absolute;
+      right: 56px;
+      top: 50%;
+      transform: translateY(-50%);
+   }
+
+   .vantage-mascot-link:hover .vantage-mascot-bubble::after,
+   .vantage-mascot-link:focus-visible .vantage-mascot-bubble::after {
+      top: 50%;
+   }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+   .vantage-mascot-avatar,
+   .vantage-octocat-tail,
+   .vantage-octocat-arm,
+   .vantage-octocat-eyes {
+      animation: none;
+   }
+
+   .vantage-mascot-avatar,
+   .vantage-mascot-bubble {
+      transition: none;
+   }
+}
